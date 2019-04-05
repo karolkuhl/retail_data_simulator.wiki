@@ -44,7 +44,7 @@ RDS v1.0 has the following parameters. The User can define them but the also hav
 
 ## Using the module
 
-The following steps are required to use the RDS module:
+Take the following steps to use the RDS module:
 1. Download the RDSv1.py file to your computer.
 2. Import it to Python.
 3. Execute the following command for default data: `xxx` or alternatively provide new values of one or more of the parameters above, e.g. `yyy`
