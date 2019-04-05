@@ -42,6 +42,13 @@ RDS v1.0 has the following parameters. The User can define them but the also hav
 12. `_prod_poiss_low = 1 # Low end of Poisson's distribution mean for product quantity` The quantity of a given product, in a given line is a random variable from a Poisson distribution with the mean specific for each product. Similar to product prices, these means are negatively correlated with the product probabilities and they range from this value...
 13. `_prod_poiss_high = 5 # High end of Poisson's distribution mean for product quantity` ...to this value.
 
+## Using the module
+
+The following steps are required to use the RDS module:
+1. Download the RDSv1.py file to your computer.
+2. Import it to Python.
+3. Execute the following command for default data: `xxx` or alternatively provide new values of one or more of the parameters above, e.g. `yyy`
+
 ## Closing remarks
 
 Feel free to use this code as needed but go easy on the parameters - the data created might overwhelm you. Get in touch if you would like to contribute to the next versions of the RDS.
