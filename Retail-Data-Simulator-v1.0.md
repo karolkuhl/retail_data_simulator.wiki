@@ -11,6 +11,24 @@ RDS v1.0 will create good quality data suitable for testing POS reporting and an
 
 ## Paramaters
 
+RDS v1.0 has the following parameters. The User can define them
+_date_first = '2018-01-01' # First date
+_date_last = '2018-03-31' # Last date
+_bskt_dly_ave = 50 # Daily average of the number of baskets
+_bskt_dly_st_dev = 2  # Daily standard deviation of the number of baskets
+_bskt_fctrs_dow = [0.9, 0.8, 0.9, 0.9, 1.1, 1.2, 0.7] # Day-of-week multiplication factors
+#pd.Series(_bskt_fctrs_dow).plot.bar() # Graphical check of DOW factors
+_bskt_fctrs_mon = [0.9, 0.8, 1.1, 0.9, 1.0, 0.9, 0.8, 0.9, 1.0, 0.9, 1.0, 1.2] # Monthly multiplication factors
+#pd.Series(_bskt_fctrs_mon).plot.bar() # Graphical check of MON factors
+_bskt_ave_num_lines = 4 # Average number of lines in basket for the Poisson ditstribution
+_prod_tot_num = 100 # Total number of products
+_prod_cum_prob_cnvx = 3 # Convexity cumulative probability for products distribution, natural numbers, higher value = more concentration
+_prod_price_high = 50 # High end of product prices
+_prod_price_low = 1 # Low end of product prices
+_prod_poiss_high = 5 # High end of Poisson's distribution lambda for product quantity
+_prod_poiss_low = 1 # Low end of Poisson's distribution lambda for product quantity
+
+
 ## Created dataframes
 
 ## Closing remarks
