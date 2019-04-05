@@ -1,21 +1,20 @@
 ## Introduction
 
-The Retail Data Simulator (RDS) is a Python module which creates dummy retail data. The User can define a few parameters (date range, number of products, etc.) and the code creates several dataframes which:
-1. Resemble tables from a real retailer (products, baskets, transaction lines, etc.),
-2. Maintain several common features of retail data (less expensive products bought more often, number of lines in a basket from the Poisson distribution, etc.) 
+The Retail Data Simulator (RDS) is a Python module which creates dummy retail data. The User can define a few parameters (date range, number of products, etc.) and the code creates several tables (Python dataframes) which:
+1. Resemble real-world retailing tables (products, baskets, transaction lines, etc.),
+2. Maintain several realistic features of retail data (less expensive products bought more often, number of lines in a basket from the Poisson distribution, etc.) 
 3. Contain (pseudo-)random data on quantities and value.
 
 Version 1.0 of RDS is a minimum viable product. The data it produces has a date but no timestamp, it is similar to point-of-sale (POS) data (no Customer dimension), there is only one store (no Store dimension), there are no product attributes (e.g. brands, price tiers) and no product hierarchy (e.g. categories) and finally there are no promotions. All this will be added in the next versions of RDS.
 
-RDS v1.0 will create good quality data suitable for testing POS reporting and analytics ideas. Warning: Go easy on the parameters or the data created might overwhelm you.
+RDS v1.0 will create good quality data suitable for testing POS reporting and analytics ideas.
 
 ## Key concepts
 
 In RDS v1.0 and this documentation the following key concepts are used:
 - A **basket** (or **order** in the online world) is the set of all the **products** bought within one purchase. These products are "spread" across all the lines in the basket.
 - A **line** is a virtual line on a virtual receipt. These lines can be numbered from 1 onwards (in Python from 0 onwards) reflecting the order in which the products were scanned at the cashier. 
-- **Products** are what the virtual Customer has bought in given quantities and at given prices. Products have a name (e.g. "Product 00001"), a probability parameter (describing how often it appears in lines) & a quantity parameter (quantity of a product in a line is a random variable from a Poisson distribution with the mean being this parameter)
-
+- **Products** are what the virtual Customer has bought in given quantities and at given prices. Products have a name (e.g. "Product 00001"), a probability parameter (describing how often it appears in lines) & a quantity parameter (quantity of a product in a line is a random variable from a Poisson distribution with the mean being this parameter).
 
 ## Created dataframes
 
@@ -44,3 +43,6 @@ RDS v1.0 has the following parameters. The User can define them but the also hav
 13. `_prod_poiss_high = 5 # High end of Poisson's distribution mean for product quantity` ...to this value.
 
 ## Closing remarks
+
+Feel free to use this code as needed but go easy on the parameters - the data created might overwhelm you. Get in touch if you would like to contribute to the next versions of the RDS.
+
