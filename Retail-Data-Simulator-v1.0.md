@@ -12,6 +12,7 @@ RDS v1.0 will create good quality data suitable for testing POS reporting and an
 ## Created dataframes
 
 RDS v1.0 creates the following dataframes. The order in which they are created best describes the essence of RDS v1.0:
+- `df_01_dates # Table 1: Dates with number of baskets` Tables of days with the number of baskets for each day and several additional columns.
 - 
 
 ## Paramaters
@@ -28,7 +29,7 @@ RDS v1.0 has the following parameters. The User can define them but the also hav
 - `_prod_cum_prob_cnvx = 3 # Convexity cumulative probability for products distribution, natural numbers, higher value = more concentration` Products are not equally likely to populate lines in baskets. The likelihood, or beter product probability is defined with a function (in order to avoid specifying many numbers). The higher this parameter, the more likely it is that top products populate lines in baskets.
 - `_prod_price_low = 1 # Low end of product prices` Product prices range from this value...
 - `_prod_price_high = 50 # High end of product prices` ...to this value. They are negatively correlated with product probabilities. 
-- `_prod_poiss_low = 1 # Low end of Poisson's distribution lambda for product quantity` The quantity of a given product, in a given line is a random variable from a Poisson distribution with the mean specific for each product. Similar to product prices, these means are negatively correlated with the product probabilities and they range from this value...
-- `_prod_poiss_high = 5 # High end of Poisson's distribution lambda for product quantity` ...to this value.
+- `_prod_poiss_low = 1 # Low end of Poisson's distribution mean for product quantity` The quantity of a given product, in a given line is a random variable from a Poisson distribution with the mean specific for each product. Similar to product prices, these means are negatively correlated with the product probabilities and they range from this value...
+- `_prod_poiss_high = 5 # High end of Poisson's distribution mean for product quantity` ...to this value.
 
 ## Closing remarks
