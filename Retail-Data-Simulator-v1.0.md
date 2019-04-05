@@ -5,9 +5,17 @@ The Retail Data Simulator (RDS) is a Python module which creates dummy retail da
 2. Maintain several common features of retail data (less expensive products bought more often, number of lines in a basket from the Poisson distribution, etc.) 
 3. Contain (pseudo-)random data on quantities and value.
 
-Version 1.0 of RDS is a minimum viable product. The data it produces has a date but no timestamp, it is similar to point-of-sale (POS) data (no Customer dimension), there is only one store (no Store dimension), there are no product attributes (e.g. price tiers) and no product hierarchy (e.g. categorie) and finally there are no promotions. All this will be added in the next versions of RDS.
+Version 1.0 of RDS is a minimum viable product. The data it produces has a date but no timestamp, it is similar to point-of-sale (POS) data (no Customer dimension), there is only one store (no Store dimension), there are no product attributes (e.g. brands, price tiers) and no product hierarchy (e.g. categories) and finally there are no promotions. All this will be added in the next versions of RDS.
 
 RDS v1.0 will create good quality data suitable for testing POS reporting and analytics ideas. Warning: Go easy on the parameters or the data created might overwhelm you.
+
+## Key concepts
+
+In RDS v1.0 and this documentation the following key concepts are used:
+- A **basket** (or **order** in the online world) is the set of all the **products** bought within one purchase. This products are "spread" across all the **lines**.
+- A **line** is a virtual line on a virtual receipt. These lines can be numbered from 1 onwards (in Python from 0 onwards).
+- **Products** are what the virtual Customer is buying in given quantities and at given prices.
+
 
 ## Created dataframes
 
