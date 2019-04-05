@@ -16,6 +16,7 @@ RDS v1.0 creates the following dataframes. The order in which they are created b
 - `df_02_bskts # Table 2: Baskets with the number of lines (not unique products)` Table of baskets with the number of lines in each basket and several additional columns.
 - `df_03_lines # Table 3: Lines in baskets without products` Table of lines (in all baskets), an interim step before attaching the products.
 - `df_04_prods # Table 4: Products` Table of products with unique product name (e.g. "Product 00001"), probability (describing how often it appears in the lines table), quantity parameter (quantity of a product in a line is a random variable from a Poisson distribution with the mean being this parameter).
+- `df_05_trans # Table 5: Transactions, i.e. lines in baskets with products (not unique), quantities and values` Final, transactional table, i.e. lines in baskets populated by products (not unique), with quantities and total value.
 
 ## Paramaters
 
