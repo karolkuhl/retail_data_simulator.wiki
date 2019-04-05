@@ -12,8 +12,9 @@ RDS v1.0 will create good quality data suitable for testing POS reporting and an
 ## Created dataframes
 
 RDS v1.0 creates the following dataframes. The order in which they are created best describes the essence of RDS v1.0:
-- `df_01_dates # Table 1: Dates with number of baskets` Tables of days with the number of baskets for each day and several additional columns.
-- 
+- `df_01_dates # Table 1: Dates with number of baskets` Table of days with the number of baskets for each day and several additional columns.
+- `df_02_bskts # Table 2: Baskets with the number of lines (not unique products)` Table of baskets with the number of lines in each basket and several additional columns.
+- `df_03_lines # Table 3: Lines in baskets without products`
 
 ## Paramaters
 
