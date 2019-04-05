@@ -1,6 +1,6 @@
 ## Introduction
 
-The Retail Data Simulator (RDS) is a Python module which creates dummy retail data. The User defines several parameters (date range, number of products, etc.) and the code creates several dataframes which:
+The Retail Data Simulator (RDS) is a Python module which creates dummy retail data. The User can define a few parameters (date range, number of products, etc.) and the code creates several dataframes which:
 1. Resemble tables from a real retailer (products, baskets, transaction lines, etc.),
 2. Maintain several common features of retail data (less expensive products bought more often, number of lines in a basket from the Poisson distribution, etc.) 
 3. Contain (pseudo-)random data on quantities and value.
@@ -9,24 +9,26 @@ Version 1.0 of RDS is a minimum viable product. The data it produces has a date 
 
 RDS v1.0 will create good quality data suitable for testing POS reporting and analytics ideas. Warning: Go easy on the parameters or the data created might overwhelm you.
 
+## Created dataframes
+
+RDS v1.0 creates the following dataframes. The order in which they are created best describes the essence of RDS v1.0:
+- 
+
 ## Paramaters
 
 RDS v1.0 has the following parameters. The User can define them but the also have the following default values:
-- `_date_first = '2018-01-01' #` First date
-- `_date_last = '2018-03-31' #` Last date
-- `_bskt_dly_ave = 50 #` Daily average of the number of baskets
-- `_bskt_dly_st_dev = 2 #` Daily standard deviation of the number of baskets
-- `_bskt_fctrs_dow = [0.9, 0.8, 0.9, 0.9, 1.1, 1.2, 0.7] #` Day-of-week multiplication factors
-- `_bskt_fctrs_mon = [0.9, 0.8, 1.1, 0.9, 1.0, 0.9, 0.8, 0.9, 1.0, 0.9, 1.0, 1.2] #` Monthly multiplication factors
-- `_bskt_ave_num_lines = 4 #` Average number of lines in basket for the Poisson ditstribution
-- `_prod_tot_num = 100 #` Total number of products
-- `_prod_cum_prob_cnvx = 3` # Convexity cumulative probability for products distribution, natural numbers, higher value = more concentration
-- `_prod_price_high = 50 #` High end of product prices
-- `_prod_price_low = 1 #` Low end of product prices
-- `_prod_poiss_high = 5 #` High end of Poisson's distribution lambda for product quantity
-- `_prod_poiss_low = 1 #` Low end of Poisson's distribution lambda for product quantity
-
-
-## Created dataframes
+- `_date_first = '2018-01-01' # First date` This is the first day for which the data will be created.
+- `_date_last = '2018-03-31' # Last date` This is the first day for which the data will be created.
+- `_bskt_dly_ave = 50 # Daily average of the number of baskets` The total number of baskets on a given day comes from a normal distribution with this mean...
+- `_bskt_dly_st_dev = 2 # Daily standard deviation of the number of baskets` ...and this standard deviation.
+- `_bskt_fctrs_dow = [0.9, 0.8, 0.9, 0.9, 1.1, 1.2, 0.7] # Day-of-week multiplication factors` These daily (Monday-Sunday) factors introduce weekly sales seasonality.
+- `_bskt_fctrs_mon = [0.9, 0.8, 1.1, 0.9, 1.0, 0.9, 0.8, 0.9, 1.0, 0.9, 1.0, 1.2] # Monthly multiplication factors` These monthly (January-December) factors introduce annual sales seasonality.
+- `_bskt_ave_num_lines = 4 # Average number of lines in basket for the Poisson distribution` The number of lines in each basket is a random variable from a Poisson distribution with this mean.
+- `_prod_tot_num = 100 # Total number of products` Total number of products sold, fixed throughout time.
+- `_prod_cum_prob_cnvx = 3 # Convexity cumulative probability for products distribution, natural numbers, higher value = more concentration` Products are not equally likely to populate lines in baskets. The likelihood, or beter product probability is defined with a function (in order to avoid specifying many numbers). The higher this parameter, the more likely it is that top products populate lines in baskets.
+- `_prod_price_low = 1 # Low end of product prices` Product prices range from this value...
+- `_prod_price_high = 50 # High end of product prices` ...to this value. They are negatively correlated with product probabilities. 
+- `_prod_poiss_low = 1 # Low end of Poisson's distribution lambda for product quantity` The quantity of a given product, in a given line is a random variable from a Poisson distribution with the mean specific for each product. Similar to product prices, these means are negatively correlated with the product probabilities and they range from this value...
+- `_prod_poiss_high = 5 # High end of Poisson's distribution lambda for product quantity` ...to this value.
 
 ## Closing remarks
