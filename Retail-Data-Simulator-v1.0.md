@@ -12,9 +12,9 @@ RDS v1.0 will create good quality data suitable for testing POS reporting and an
 ## Key concepts
 
 In RDS v1.0 and this documentation the following key concepts are used:
-- A **basket** (or **order** in the online world) is the set of all the **products** bought within one purchase. This products are "spread" across all the **lines**.
-- A **line** is a virtual line on a virtual receipt. These lines can be numbered from 1 onwards (in Python from 0 onwards).
-- **Products** are what the virtual Customer is buying in given quantities and at given prices.
+- A **basket** (or **order** in the online world) is the set of all the **products** bought within one purchase. These products are "spread" across all the lines in the basket.
+- A **line** is a virtual line on a virtual receipt. These lines can be numbered from 1 onwards (in Python from 0 onwards) reflecting the order in which the products were scanned at the cashier. 
+- **Products** are what the virtual Customer has bought in given quantities and at given prices. Products have a name (e.g. "Product 00001"), a probability parameter (describing how often it appears in lines) & a quantity parameter (quantity of a product in a line is a random variable from a Poisson distribution with the mean being this parameter)
 
 
 ## Created dataframes
@@ -23,7 +23,7 @@ RDS v1.0 creates the following dataframes. The order in which they are created b
 - `df_01_dates # Table 1: Dates with number of baskets` Table of days with the number of baskets for each day and several additional columns.
 - `df_02_bskts # Table 2: Baskets with the number of lines (not unique products)` Table of baskets with the number of lines in each basket and several additional columns.
 - `df_03_lines # Table 3: Lines in baskets without products` Table of lines (in all baskets), an interim step before attaching the products.
-- `df_04_prods # Table 4: Products` Table of products with unique product name (e.g. "Product 00001"), probability (describing how often it appears in the lines table), quantity parameter (quantity of a product in a line is a random variable from a Poisson distribution with the mean being this parameter).
+- `df_04_prods # Table 4: Products` Table of products with unique: product name, probability parameter, quantity parameter.
 - `df_05_trans # Table 5: Transactions, i.e. lines in baskets with products (not unique), quantities and values` Final, transactional table, i.e. lines in baskets populated by products (not unique), with quantities and total value.
 
 ## Paramaters
